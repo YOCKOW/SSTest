@@ -4,3 +4,6 @@ SSTAssertStringEqual "$SSTEST_TESTS_INIT" "This is \`init\`." -l ${(%):-%I}
 SSTAssertStringEqual "$SSTEST_TESTS_INIT2" "This is \`init\` again." -l ${(%):-%I}
 SSTAssertStringEqual "$SSTEST_TESTS_SETUP" "This is \`set-up\`."  -l ${(%):-%I}
 
+if [[ -v GITHUB_ACTION ]]; then
+  SSTAssertStringEqual "$CI_TEST_NAME" "CI_TEST_VALUE" -l ${(%):-%I}
+fi

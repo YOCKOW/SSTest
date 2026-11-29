@@ -7,6 +7,13 @@ on:
         required: true
         type: string
         default: "ubuntu-latest"
+      env:
+        description: |
+          Environment Variables.
+          Format: JSON string or KEY=VALUE pairs separated by newlines.
+        required: false
+        type: string
+        default: ""
       node-version:
         description: "Node version to be installed"
         required: false
@@ -43,12 +50,12 @@ jobs:
           sudo apt-get install --no-install-recommends zsh
       - name: Install Node.js
         if: ${{ inputs.node-version != '' }}
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ inputs.node-version }}
       - name: Install Python
         if: ${{ inputs.python-version != '' }}
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ inputs.python-version }}
       - name: Install Swift
@@ -63,7 +70,44 @@ jobs:
           sudo -E make install
           which SSTest
       - name: Checkout Repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
+      - name: Generate Environment Variables
+        uses: actions/github-script@v9
+        id: generate-env
+        env:
+          ENV_STRING: ${{ inputs.env }}
+        with:
+          script: |
+            const envNameRegExp = new RegExp('^[A-Z_a-z][0-9A-Z_a-z]*$');
+            const envString = process.env.ENV_STRING;
+
+            function exportVariableIfValid(envName, envValue) {
+              if (envNameRegExp.test(envName)) {
+                core.exportVariable(envName.toUpperCase(), envValue);
+              }
+            }
+
+            try {
+              const tmpEnvObj = JSON.parse(envString);
+              for (const [envName, envValue] of Object.entries(tmpEnvObj)) {
+                exportVariableIfValid(envName, envValue);
+              }
+            } catch {
+              // KEY=VALUE pairs
+
+              const envLines = envString.split(/\r?\n/);
+              for (const aLine of envLines) {
+                if (aLine.length < 1) {
+                  continue;
+                }
+                const ii = aLine.indexOf("=");
+                if (ii < 0) {
+                  exportVariableIfValid(aLine, '');
+                } else if (ii > 0) {
+                  exportVariableIfValid(aLine.slice(0,ii), aLine.slice(ii + 1));
+                }
+              }
+            }
       - name: Run Tests
         run: |
           if [ -n "${{ inputs.filter }}" ]; then
