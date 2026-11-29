@@ -53,3 +53,5 @@ jobs:
       filter: "SSTestTests/"
       env: |
         CI_TEST_NAME=CI_TEST_VALUE
+    secrets:
+      gh-token: ${{ github.token }}

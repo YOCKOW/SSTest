@@ -39,6 +39,10 @@ on:
         required: false
         type: string
         default: ""
+    secrets:
+      gh-token:
+        description: "GitHub Token"
+        required: false
 jobs:
   SSTest:
     runs-on: ${{ inputs.os }}
@@ -109,6 +113,8 @@ jobs:
               }
             }
       - name: Run Tests
+        env:
+          GH_TOKEN: ${{ secrets.gh-token || github.token }}
         run: |
           if [ -n "${{ inputs.filter }}" ]; then
             SSTest ./${{ inputs.tests_dir }} --filter "${{ inputs.filter }}"
