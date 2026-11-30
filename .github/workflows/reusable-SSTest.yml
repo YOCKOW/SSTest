@@ -80,6 +80,7 @@ jobs:
         uses: actions/checkout@v7
       - name: Generate Environment Variables
         uses: actions/github-script@v9
+        if: ${{ inputs.env != '' }}
         id: generate-env
         env:
           ENV_STRING: ${{ inputs.env }}
