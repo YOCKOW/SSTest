@@ -34,6 +34,8 @@ jobs:
     - name: Run Tests
       env:
         CI_TEST_NAME: CI_TEST_VALUE
+        GH_TOKEN: gh-token-test
+        SECRET_USER_INFO: secret-test
       run: make test
     - name: Run Tests that will never succeed
       run: "! make run-failing-tests"
@@ -53,3 +55,6 @@ jobs:
       filter: "SSTestTests/"
       env: |
         CI_TEST_NAME=CI_TEST_VALUE
+    secrets:
+      gh-token: gh-token-test
+      user-info: secret-test
