@@ -43,6 +43,9 @@ on:
       gh-token:
         description: "GitHub Token"
         required: false
+      user-info:
+        description: 'The value of "SECRET_USER_INFO" environment variable.'
+        required: false
 jobs:
   SSTest:
     runs-on: ${{ inputs.os }}
@@ -115,6 +118,7 @@ jobs:
       - name: Run Tests
         env:
           GH_TOKEN: ${{ secrets.gh-token || github.token }}
+          SECRET_USER_INFO: ${{ secrets.user-info }}
         run: |
           if [ -n "${{ inputs.filter }}" ]; then
             SSTest ./${{ inputs.tests_dir }} --filter "${{ inputs.filter }}"
