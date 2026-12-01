@@ -74,10 +74,12 @@ jobs:
         run: |
           git clone --depth 1 https://GitHub.com/YOCKOW/SSTest.git $HOME/SSTest
           cd $HOME/SSTest
-          sudo -E make install
+          sudo --preserve-env="$(printenv | cut -d= -f1 | xargs | tr ' ' ',')" make install
           which SSTest
       - name: Checkout Repository
         uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.gh-token || github.token }}
       - name: Generate Environment Variables
         uses: actions/github-script@v9
         if: ${{ inputs.env != '' }}

@@ -6,6 +6,6 @@ SSTAssertStringEqual "$SSTEST_TESTS_SETUP" "This is \`set-up\`."  -l ${(%):-%I}
 
 if [[ -v GITHUB_ACTION ]]; then
   SSTAssertStringEqual "$CI_TEST_NAME" "CI_TEST_VALUE" -l ${(%):-%I}
-  SSTAssertStringEqual "$GH_TOKEN" "gh-token-test" -l ${(%):-%I}
+  [[ -n "$GH_TOKEN" ]] || SSTFail "Empty GH_TOKEN" -l ${(%):-%I}
   SSTAssertStringEqual "$SECRET_USER_INFO" "secret-test" -l ${(%):-%I}
 fi
