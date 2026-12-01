@@ -34,7 +34,7 @@ jobs:
     - name: Run Tests
       env:
         CI_TEST_NAME: CI_TEST_VALUE
-        GH_TOKEN: gh-token-test
+        GH_TOKEN: dummy-token
         SECRET_USER_INFO: secret-test
       run: make test
     - name: Run Tests that will never succeed
@@ -56,5 +56,5 @@ jobs:
       env: |
         CI_TEST_NAME=CI_TEST_VALUE
     secrets:
-      gh-token: gh-token-test
+      gh-token: ${{ github.token }}
       user-info: secret-test
